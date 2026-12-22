@@ -32,26 +32,26 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 21:55 | 1 |  | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 22:40 | 1 | Squelette `liste.html` complété (11 trous), 4 équipements saisis, 503 Service Unavailable sur validateur W3C | erreur 503 sur https://validator.w3.org/ donc j'ai pas encore vu mes erreurs | |
+| 23:12 | 2 | Même squelette puis ajout du formulaire et complété (4 trous), remplir las 4 équipements dans options, tester champ vide, cliquer sur un label, observer le focus | | |
+| 23:36 | 3 | Navigation responsive avec marque, 2 liens, bouton repli sur mobile, lien de la page courante visible, le contenu est dans un conteneur avec marges cohérentes, Tableau avec ligne rayés, survol, etat affiché avec pastille de couleur, Bouton action petit avec contour bleu, formulaire avec style bootstrap, et les dates sur m^me ligne en md, bouton principale plein, footer text discret, centré, séparé du contenu | je ne me souviens pas des classes , et même avec la documentation ça prend beaucoup de temps avant de savoir si c'est ce qu'on doit utiliser | trouver les classes nécessaires et apprendre à les utiliser|
+| 21:41| 4 | voir le rendu sur mobile grace aux outils de développement, faire une capture des pages sur 360,768 et 1280 | | |
+| 22:01| 5 |  | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule. On sépare thead du tbody pour mettre en évidence les lignes en têtes du table qui contient en générale les titres des colonnes avec le corps du table qui contient la liste des lignes de données à afficher.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id on l'utilise surtout dans les css et le javascript pour modifier le bloc tandis que name c'est dans les formulaires qu'on l'utilise pour prendre las valeurs du champ associé é name. c'est le `name` qui servira à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie à partir de largeur 991px.  C'est la classe 'navbar-expand-lg' qui commande ce seuil.
 
 ---
 
@@ -68,6 +68,86 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
 - **Apprentissage** (une phrase, avec vos mots) :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
 
 ### Échange n° 2
 
