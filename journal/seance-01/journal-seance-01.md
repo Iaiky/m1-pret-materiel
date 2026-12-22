@@ -36,8 +36,8 @@ Une ligne par étape, remplie pendant le travail.
 | 23:12 | 2 | Même squelette puis ajout du formulaire et complété (4 trous), remplir las 4 équipements dans options, tester champ vide, cliquer sur un label, observer le focus | | |
 | 23:36 | 3 | Navigation responsive avec marque, 2 liens, bouton repli sur mobile, lien de la page courante visible, le contenu est dans un conteneur avec marges cohérentes, Tableau avec ligne rayés, survol, etat affiché avec pastille de couleur, Bouton action petit avec contour bleu, formulaire avec style bootstrap, et les dates sur m^me ligne en md, bouton principale plein, footer text discret, centré, séparé du contenu | je ne me souviens pas des classes , et même avec la documentation ça prend beaucoup de temps avant de savoir si c'est ce qu'on doit utiliser | trouver les classes nécessaires et apprendre à les utiliser|
 | 21:41| 4 | voir le rendu sur mobile grace aux outils de développement, faire une capture des pages sur 360,768 et 1280 | | |
-| 22:01| 5 |  | | |
-| | 6 | | | |
+| 22:01| 5 | création de la page detail selon la maquette | les puces de ul s'enlèvent lorsqu'on ajoute une classe bootstrap | je n'ai pas utilisé les classes bootstrap sur le ul|
+| 22:49| 6 | ajout du bouton switch dark ou light mode, on ajoute le script qui l'utilise, on prend le bloc bouton et html et on modifie dans le script, en ajoutant un atribut sur click sur le bouton en sauvegardant le choix dans localstorage| | |
 
 ### Questions posées par le TP
 
