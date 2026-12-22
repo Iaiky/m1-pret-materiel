@@ -61,13 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** (durée, résultat) :10 mn
+- **Prompt envoyé** : avec bootstrap 5.3, montre moi les classes à utiliser pour avoir une navigation responsive, bouton repli sur mobile
+- **Réponse retenue** (résumé) : navbar-expand-lg est le recommendé pour un site, collapse et button navbar-toggler-icon
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** (une phrase, avec vos mots) : il faut connaitre les classes utilisés régulièrement
 
 ### Échange n° 2
 
