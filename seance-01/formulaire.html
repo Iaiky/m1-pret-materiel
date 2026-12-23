@@ -8,36 +8,36 @@
 <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
-    <div class="w-100">
-      <header>
-        <nav class="navbar navbar-expand-lg">
-          <div class="container">
-            <a class="navbar-brand" href="#">Prêt de matériel</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
-              <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.html">Équipements</a></li>
-                <li class="nav-item"><a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a></li>
-              </ul>
+  <header class="border-bottom border-1 fixed-top">
+        <nav class="navbar navbar-expand-lg ">
+            <div class="container">
+                <a class="navbar-brand" href="#">Prêt de matériel</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.html">Équipements</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a></li>
+                    </ul>
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm"
+                        id="themeToggle"
+                    >
+                        🌙 Mode sombre
+                    </button>
+                </div>
+                
             </div>
-            <button
-                type="button"
-                class="btn btn-outline-secondary btn-sm"
-                id="themeToggle"
-            >
-                🌙 Mode sombre
-            </button>
-          </div>
         </nav>
-      </header>
-
-      <main>
-        <div class="container fluid">
+    </header>
+  <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
+    <div class="w-100 mt-5">
+      <main class="mt-2">
+        <div class="container fluid m-2 mt-4">
           <h2>Nouveau prêt</h2>
-          <form action="#" method="post">
+          <form action="#" method="post" class="border border-1 p-3">
 
             <div class="form-field mb-3">
               <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>

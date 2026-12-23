@@ -8,63 +8,63 @@
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
-    <div class="w-100">
-      <header>
-        <nav class="navbar navbar-expand-lg">
-          <div class="container">
-            <a class="navbar-brand" href="#">Prêt de matériel</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
-              <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.html">Équipements</a></li>
-                <li class="nav-item"><a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a></li>
-              </ul>
+  <header class="border-bottom border-1 fixed-top">
+        <nav class="navbar navbar-expand-lg ">
+            <div class="container">
+                <a class="navbar-brand" href="#">Prêt de matériel</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.html">Équipements</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a></li>
+                    </ul>
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm"
+                        id="themeToggle"
+                    >
+                        🌙 Mode sombre
+                    </button>
+                </div>
+                
             </div>
-            <button
-                type="button"
-                class="btn btn-outline-secondary btn-sm"
-                id="themeToggle"
-            >
-                🌙 Mode sombre
-            </button>
-          </div>
         </nav>
-      </header>
-
-      <main>
-        <div class="container">
-          <h2>Équipements</h2>
-          <div class="table-responsive">
-            <table class="table table-striped table-hover table-responsive align-middle">
-              <thead>
-                <tr>
-                  <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
-                  <td><a class="btn border-primary rounded btn-sm" href="./detail.html">Voir</a></td>
-                </tr>
-                <tr>
-                  <td>VP-002</td><td>Haut-parleur</td><td><span class="badge text-bg-warning">Prêté</span></td>
-                  <td><a href="detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
-                </tr>
-                <tr>
-                  <td>VP-003</td><td>Micro</td><td><span class="badge text-bg-danger">En panne</span></td>
-                  <td><a href="./detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
-                </tr>
-                <tr>
-                  <td>VP-004</td><td>Ordinateur</td><td><span class="badge text-bg-danger">En panne</span></td>
-                  <td><a href="./detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
-                </tr>
-              </tbody>
-            </table>
+    </header>
+    <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
+      <div class="w-100 mt-5">
+        <main class="mt-2">
+          <div class="container m-2 mt-4">
+            <h2>Équipements</h2>
+            <div class="table-responsive border border-1 ">
+              <table class="table table-striped table-hover table-responsive align-middle ">
+                <thead>
+                  <tr>
+                    <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
+                    <td><a class="btn border-primary rounded btn-sm" href="./detail.html">Voir</a></td>
+                  </tr>
+                  <tr>
+                    <td>VP-002</td><td>Haut-parleur</td><td><span class="badge text-bg-warning">Prêté</span></td>
+                    <td><a href="detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
+                  </tr>
+                  <tr>
+                    <td>VP-003</td><td>Micro</td><td><span class="badge text-bg-danger">En panne</span></td>
+                    <td><a href="./detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
+                  </tr>
+                  <tr>
+                    <td>VP-004</td><td>Ordinateur</td><td><span class="badge text-bg-danger">En panne</span></td>
+                    <td><a href="./detail.html" class="btn border-primary rounded btn-sm">Voir</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
       </main>
     </div>
 

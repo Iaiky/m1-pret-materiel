@@ -64,100 +64,100 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Partie / niveau** : 3
 - **Essai seul avant le prompt** (durée, résultat) :10 mn
 - **Prompt envoyé** : avec bootstrap 5.3, montre moi les classes à utiliser pour avoir une navigation responsive, bouton repli sur mobile
-- **Réponse retenue** (résumé) : navbar-expand-lg est le recommendé pour un site, collapse et button navbar-toggler-icon
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) : il faut connaitre les classes utilisés régulièrement
+- **Réponse retenue** (résumé) : class navbar-expand-lg (ou md, xs, xl,...) selon la valeur de la largeur où on veut appliquer le changement, collapse avec data-bs-target et aria-controls qui le cible
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) 
+- **Apprentissage** (une phrase, avec vos mots) : il faut connaitre les classes utilisés régulièrement mais surtout leurs effets, de chacun
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** :10mn
+- **Prompt envoyé** : les classes pour avoir un tableau Lignes rayées, survol, état affiché en pastille de couleur (vert, orange, rouge) stp
+- **Réponse retenue** : table-striped, table-hover et badge pour les etats
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : utilisation dans le navigateur, on voit les effets
+- **Apprentissage** : je me remémore les classes du bootstrap, table, table-hover, table-responsive, il faut se familiariser avec la syntaxe
 
-### Échange n° 2
+### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 5
+- **Prompt envoyé** : input type button onclick href=""
+- **Réponse retenue** : type button n'accepte pas l'attribut href, on peut utiliser directement les classes sur <a>
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : tester sur l'affichage dans le navigateur
+- **Apprentissage** : on peut utiliser les classes du bootstrap sur les balises <a>, et en vrai sur les balises normal aussi(div,p,...)
 
-### Échange n° 2
+### Échange n° 4
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 5mn
+- **Prompt envoyé** : class pour petit contour bleu
+- **Réponse retenue** : border border-primary
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : tester sur l'affichage
+- **Apprentissage** : les classes border pour ajouter une bordure, et regardant la documentation on trouve les autres attribut des bordures
 
-### Échange n° 2
+### Échange n° 5
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 10mn
+- **Prompt envoyé** : les classes nécessaires pour Formulaire | Champs pleine largeur avec le style Bootstrap, les deux dates côte à côte dès la largeur `md` | stp
+- **Réponse retenue** : sur les champs, bootstrap a les classes : form-label pour les labels, form-control pour les input et form-select pour les listes déroulantes, w-100 pour full largeur
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : après ajout on voit sur le navigateur les changements
+- **Apprentissage** : on a des styles pour les champs dans bootstrap, form-control, form-label et for-select
 
-### Échange n° 2
+### Échange n° 6
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 2
+- **Prompt envoyé** : comment rendre 2 champs responsives cote à cote dès la largeur md
+- **Réponse retenue** : avec les classes row et col-md-6
+- **Réponse rejetée ou modifiée** : rejetée, ajout de : "ils sont sur la même ligne que quand la largeur = md"
+- **Vérification effectuée** : affichage sur le navigateur et pas fonctionné
+- **Apprentissage** : on utilise les classes row pour ligne et on utilise les colonnes col-12 col-md-6 par exemple pour dire dès la largeur md , il occuppe 50%. Car il faut savoir que dans un row sur bootstrap les cols sont séparés en 12
+
+### Échange n° 7
+
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 5
+- **Prompt envoyé** : centrer le bouton dans form
+- **Réponse retenue** : ajout de text-center sur le conteneur  du bouton
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : après modification on affiche dans le navigateur
+- **Apprentissage** : text-center pour centrer, mais on peut utiliser flexbox aussi
 
-### Échange n° 2
+### Échange n° 8
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 10
+- **Prompt envoyé** : les classes pour Texte discret, centré, séparé du contenu
+- **Réponse retenue** : texte discret c'est gris clair, text-muted pour l'avoir, et une bordure top pour la séparation
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : affichage dans le navigateur
+- **Apprentissage** : texte discret c'est gris clair , bajout de bordure top pour la séparation
 
-### Échange n° 2
+### Échange n° 9
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt** : 5
+- **Prompt envoyé** : class pour justify-content space between
+- **Réponse retenue** : d-flex pour flex, et justify-content-between pour justify-content space between
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : affichage dans le navigateur
+- **Apprentissage** : je sais le style mais je ne sais pas la classe ç utiliser en version bootstrap
 
-### Échange n° 2
+### Échange n° 10
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 6
+- **Essai seul avant le prompt** : 10mn
+- **Prompt envoyé** : tu peux m'expliquer et me montrer les étapes à faire pour Activer `data-bs-theme="dark"` avec un bouton de bascule en JavaScript
+- **Réponse retenue** : l'attribut est dans le html data-bs-theme qui contient le theme bootstrap à modifier, light /dark, ajouter un bouton  qui avec JS cible le html en haut et le toggle, on garde dans localstorage la valeur de l'etat
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : tester sur la navigation , bon
+- **Apprentissage** : bloc ciblé le html car c'est là qu'on a mit l'attribut, button toggle, et la fonction dans le script, qui change l'attribut du bloc avec setAttribute, garder l'etat dans localstorage, créer la fonction qui toggle qu'utilise le bouton 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -173,10 +173,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : brouillonner avec l'IA
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : je n'arrive pas à commencer tout seul le code sans un exemple ou une instruction plus précise dans ce qu'on veut faire, un trigger.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -193,55 +193,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> <html> pour dire que c'est un fichier html, <head> pour mettre les liens, le titre de la page avec les configurations nécessaires, titre et icone sur l'onglet en haut, <body> : le corps de la page, ce qu'on voit surtout dans le navigateur, <main> la partie corps dans le <body>
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> for c'est pour montrer le nom du champ que c'est celui-ci et id c'est pour les styles et js
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> à 500px: moitié du width, à 900 full width
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> containerèfluid a un width de 100% prend toutes la valeur
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> ça dépend du qui est appelé en premier dans le header, ce qui est appelé au final est priorité
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+>  si on maîtrise les classes, il est plus facile de modifier les styles et surtout ils sont par défaut assez correcte, mais c'est prédéfinie et pour quelqueschoses de détallée il faut utiliser style normal, et il faut bien maîtriser aussi les css pour mieux l'utiliser. 
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : l'utilisation des classes bootstrap plus claire, son installaton et quelques attributs
+- **Une notion encore floue** : sur <ul><li> en ajoutant des classes j'avaient pas pu garder les puces. et la hauteur de la page, avec min-vh-100 mais si je le diminue c'est cassé
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 60%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☐ | ☒ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
