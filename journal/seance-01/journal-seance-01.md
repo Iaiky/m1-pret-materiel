@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU005829 |
 | **Nom et prénom** | RAKOTOARINIVO Iaikitiana Jean|
 | **Date** | 21/12/2026|
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Durée réelle** | 3heures sur 2 jours |
+| **Dépôt public** | https://github.com/Iaiky/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | préparation seance-02 |
 
 ---
 
