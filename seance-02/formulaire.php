@@ -64,11 +64,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $equipementSelectionne = $_GET['equipement'] ?? null;
-
-
 ?>
 
-<!DOCTYPE html>
+<!DOCTYPE html>02
 <html lang="en" data-bs-theme="light">
 <head>
   <meta charset="utf-8">

@@ -1,3 +1,16 @@
+<?php
+require __DIR__ . '/inc/db.php';
+$pdo = connecter();
+$idequipement = $_GET['id'] ?? null;
+$stmt = $pdo->prepare('SELECT * FROM equipements where id = ?');
+$stmt->execute([$idequipement]);
+$equipement = $stmt->fetch();
+// historique des prets
+$stmt = $pdo->prepare('SELECT * FROM prets where equipement_id = ? order by date_sortie desc');
+$stmt->execute([$idequipement]);
+$prets = $stmt->fetchAll();
+
+?>
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
@@ -39,31 +52,40 @@
                     <div>
                         <a href="liste.php" class="btn btn-text fw-medium">← retour à la liste</a>
                     </div>
-                    <div class=" container-fluid border p-3">
-                        <table class="w-100 ">
-                            <tr>
-                                <td>VP-001</td>
-                                <td class="text-end">Vidéoprojecteur</td>
-                                <td class="text-end">[Disponible]</td>
-                            </tr>
-                            <tr>
-                                <td>Salle B12</td>
-                                <td class="text-end">acheté en 2023 </td>
-                            </tr>
-                        </table>
-                        <a href="formulaire.php" class="btn btn-primary btn-sm mt-2">Emprunter</a>
-                    </div>
+                    <div class="mt-2">
+                        <div class=" container-fluid border p-3">
+                            <table class="w-100 ">
+                                <?php if(empty($equipement)) : ?>
+                                    <div class="alert alert-danger">Erreur-404-Identifiant invalide ou inexistant</div>
+                                <?php endif; ?>
+                                <tr>
+                                    <td><?= $equipement['reference'] ?></td>
+                                    <td class="text-end"><?= e($equipement['designation']) ?></td>
+                                    <td class="text-end">[<?= e($equipement['etat']) ?>]</td>
+                                </tr>
+                                <tr>
+                                    <td>Salle B12</td>
+                                    <td class="text-end">acheté en 2023 </td>
+                                </tr>
+                            </table>
+                            <?php if($equipement['etat'] === 'Disponible') : ?>
+                                <a href="formulaire.php?equipement=<?= $equipement['id'] ?>" class="btn btn-primary btn-sm mt-2">Emprunter</a>
+                            <?php endif; ?>
+                        </div>
 
-                    <div class="container-fluid mt-3">
-                        <p> <strong>Historique des prêts </strong>:</p>
-                        <ul>
-                            <li>
-                                <p>Rakoto  . 12/11 → 14/11</p>
-                            </li>
-                            <li>
-                                <p>Rasoa  . 03/11 → 05/11 </p>
-                            </li>
-                        </ul>
+                        <div class="container-fluid mt-3">
+                            <p> <strong>Historique des prêts </strong>:</p>
+                            <ul>
+                                <?php foreach($prets as $pret) : ?>
+                                <li>
+                                    <p>
+                                        <?= e($pret['emprunteur'])." . " .e(date('d/m', strtotime($pret['date_sortie']))). " → ".e(date('d/m', strtotime($pret['date_retour_prevue']))) ?> 
+                                        <?= !empty($pret['date_retour_effective']) ? e(date('d/m', strtotime($pret['date_retour_effective']))) : '' ?>
+                                    </p>
+                                </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </main>
