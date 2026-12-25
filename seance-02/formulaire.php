@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($date_sortie === '' || $date_retour === '') { $erreurs[] = "Les deux dates sont obligatoires."; }
   if ($date_sortie !== '' && $date_retour ==! '') {  if ($date_sortie > $date_retour) { $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";  } }
   $referencesDispo = array_column($equipementsDispo, 'reference');
-  if (in_array($equipement, $referencesDispo, true))  { $erreurs[] = "Cet équipement n'est pas disponible."; }
+  if (!(in_array($equipement, $referencesDispo, true)))  { $erreurs[] = "Cet équipement n'est pas disponible."; }
 
   if (empty($erreurs)) {
     try {
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $equipementId = $stmt->fetchColumn();
       if (!$equipementId) { throw new Exception("equipement introuvable"); }
       // enregister pret
-      $stmt = $pdo->prepare("INSERT INTO pret (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques) 
+      $stmt = $pdo->prepare("INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques) 
       VALUES (?, ?, ?, ?, ?, NULL, ?)");
       $stmt->execute([
         $equipementId,
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $remarques
         ]);
       // passer équipement à prêter
-      $stmt = $pdo->prepare("UPDATE equipements SET statut = 'Prêté' WHERE id = ?");
+      $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
       $stmt->execute([$equipementId]);
       $pdo->commit();
       header('Location: /liste.php');
@@ -137,7 +137,7 @@ $equipementSelectionne = $_GET['equipement'] ?? null;
                   <option>aucun equipement disponible</option>
                 <?php endif;?>
                 <?php foreach($equipementsDispo as $eq):  ?>
-                  <option value="<?php $eq['id'] == $equipementSelectionne ? $eq['reference']." selected" : $eq['reference'] ?>"><?= $eq['designation'] ?></option>
+                  <option value="<?= e($eq['reference'])?>" <?= $eq['id'] == $equipementSelectionne ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
                 <?php endforeach; ?>
               </select>
               </div>
