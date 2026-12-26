@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 20:00| 1 | remplir les requêtes dans schema.sql, connecter avec la base avec pdo dans db.php, executer les requêtes dans init.php | n'arrive pas à remplir les trous dans db.php et init.php | demander l'explication du bout de code et comprendre l'utilisation des valeurs choisis(ex pourquoi FETCH_ASSOC et ERRMODE__EXCEPTION), (fetch, fetchcolumn, fetchAll, execute) |
 | 21:50 | 2 | rendre dynamique les valeurs dans le tableau de la page, connecter avec la bd tout en haut avec require l'inclusion de db.php puis connecter() et l'execution de la requête qu'on a mis dans $equipements, utiliser las valeurs avec l'échapement e(), ajout des conditions pour l'affichage si vie, et condition pour les couleurs des pastilles | je me souviens pas de "query" qui permettait d'executer la requête |j'ai regardé dans le fichier init.php |
-| 22:19 | 3 | | | |
+| 22:19 | 3 | ajout de server en haut qui prend les valeurs de $_POST grace aux nomd des champs et si methode du form est post, on connect avec la base grace à include de db.php, on prend depuis la base la liste des équipements disponible et on les affiches comme choix dans les options select, avec get on prend les params du lien et on met la condition pour afficher selected dans l'option pour qu'il soit préselectionné, ajout des conditions côtés server pour les validations des champs qui ont besoins de format ou de valeurs précis et dans le cas contraire mettre dans un $erreur[], afficher $erreurs[] en haut du formulaire pour afficher les problèmes de remplissage du champ, si valide insertion de la ligne dans la base de donnée de prets ET changer l'etat de l'équipement en Prêté dans la table équipement tout ça dans une transaction et les requêtes sont préparés en utilisant pdo->prepare() et pdo->execute(), les affichages des valeurs est échapé grace à l'utilisation de la fonction e() dans bd.php, redirection vers detail.phpaprès enregistrement |utiliser la reference comme value dans <option> au lieu de id, les conditions pour les 2 dates je me suis trompé de signe, la vérification de in_array() pour voir les disponibles je me suis trompé aussi en oubliant ! au début, petit faute d'orthographe dans le sql | ajouter une requête de plus pour avoir l'id de l'équipement selon la referance, corriger les conditions nécessaires ainsi que les fautes de syntaxe |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,15 +47,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :<?= ... ?> est le même chose que <?php echo ... ?> , les versions récentes de php peut utiliser le premier. On met int (int) pour mettre en integer la valeur dans $eq['id'] pour être sûr
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : après un enregistrement on est redirigé vers la page liste.php et on voit que le statut est changé en prêté pour l'équipement. Sans redirection l'etat de l'équipement aurait quand même changé en 'prêté', mais avec f5 on nous demande de renvoyer le formulaire.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : avec include le code fonctionne toujours, et avec require il affiche une erreur et le code s'arrête. Include est disposable mais require est nécessaire pour le fonctionnement du code.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Veuillez renseigner ce champ |oui|
+| E-mail invalide | Veuillez inclure @ dans l'adresse email. il manque un symbole "@" dans "champ saisi" |oui|
+| Retour antérieur à la sortie |afficher l'erreur en bas du formulaire : "La date de retour ne peut pas être antérieure à la date de sortie |oui|
+| Prêt valide : prêt enregistré, état de l'équipement modifié |l'etat dans la liste est devenu prêté, aucune erreur |oui|
+| Actualisation (F5) après enregistrement |la page liste.php ne change pas |je ne sais pas|
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |oui l'etat a changé en "Prêté"|oui|
 
 ---
 
@@ -80,19 +80,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $equipements = $pdo->query('SELECT * FROM equipements where DESIGNATION like "%'.$recherche.'%"')->fetchAll(); 
+- **Recherche normale** (valeur saisie et résultat) : Caméra et http://localhost:8000/liste.php?q=Cam%C3%A9ra
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : j'ai utilisé %" OR 1 = 1 OR DESIGNATION like "% pour le bug, http://localhost:8000/liste.php?q=%25%22+OR+1+%3D+1+OR+DESIGNATION+like+%22%25 , tous les équipements sont affichés, on peut remplisr la requête sql de requête sql(conditionet tout) depuis la barre de recherche.
+- **Correction appliquée** (copiez la ligne de code) : $stmt = $pdo->prepare('SELECT * FROM equipements where DESIGNATION like ? '); $stmt->execute(['%'.$recherche.'%']);$equipements = $stmt->fetchAll();
+- **Résultat après correction** : on ne voit plus tous les équipements affichés, alors qu'avant on les avait tous.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :<?= $pret['emprunteur']." . " .e(date('d/m', strtotime($pret['date_sortie']))). " → ".e(date('d/m', strtotime($pret['date_retour_prevue']))) ?> 
+- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Comportement observé dans la page** : une alert avec titre XSS s'est affichélors de l'affichage de la page detail.php
+- **Explication** : la valeur ajouté dans le champ nom est un script executable qui s'execute lorsqu'on affiche le nom sans échappement dans la page
+- **Correction appliquée et résultat** : ajouter la fonction d'echapement e() déclaré dans bd.php lors de l'affichage des valeurs saisies
 
 ---
 

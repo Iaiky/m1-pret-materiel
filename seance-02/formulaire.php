@@ -1,7 +1,7 @@
-<?php
-
-require __DIR__ . '/inc/db.php';
-$pdo = connecter();
+<?php 
+$titrePage = 'Nouveau prêt';
+$activePage = 'formulaire';
+require __DIR__ . '/inc/header.php';
 $equipementsDispo = $pdo->query('SELECT * FROM equipements where etat = "Disponible" ORDER BY reference ')->fetchAll();
 
 $erreurs = [];
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
       $stmt->execute([$equipementId]);
       $pdo->commit();
-      header('Location: /liste.php');
+      header('Location: /detail.php?id='.$equipementId);
     } catch (\Throwable $e) {
       if ($pdo->inTransaction()) { 
         $pdo->rollback();
@@ -65,41 +65,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $equipementSelectionne = $_GET['equipement'] ?? null;
 ?>
-
-<!DOCTYPE html>02
-<html lang="en" data-bs-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-</head>
-<body>
-  <header class="border-bottom border-1 fixed-top">
-        <nav class="navbar navbar-expand-lg ">
-            <div class="container">
-                <a class="navbar-brand" href="#">Prêt de matériel</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link " aria-current="page" href="liste.php">Équipements</a></li>
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a></li>
-                    </ul>
-                    <button
-                        type="button"
-                        class="btn btn-outline-secondary btn-sm"
-                        id="themeToggle"
-                    >
-                        🌙 Mode sombre
-                    </button>
-                </div>
-                
-            </div>
-        </nav>
-    </header>
   <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
     <div class="w-100 mt-5">
       <main class="mt-2">
@@ -116,7 +81,7 @@ $equipementSelectionne = $_GET['equipement'] ?? null;
                 </ul>
             </div>
           <?php endif; ?>
-          <form action="formulaire.php" method="post" class="border border-1 p-3">
+          <form action="" method="post" class="border border-1 p-3">
 
             <div class="form-field mb-3">
               <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
@@ -163,38 +128,6 @@ $equipementSelectionne = $_GET['equipement'] ?? null;
       </main>
     </div>
 
-    <footer>
-      <div class="container text-center border-top pt-3 mt-3">
-        <div class="text-muted">
-          <p>© 2026 ITUniversity</p>
-        </div>
-      </div>
-    </footer>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-      const themeToggle  = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      let currentTheme = localStorage.getItem('theme') || 'light';
-      html.setAttribute('data-bs-theme', currentTheme);
-      updateButton();
-      themeToggle.addEventListener('click', () => {
-
-          currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-          html.setAttribute('data-bs-theme', currentTheme);
-
-          localStorage.setItem('theme', currentTheme);
-
-          updateButton();
-      });
-      function updateButton() {
-          if (currentTheme === 'dark') {
-              themeToggle.innerHTML = '☀️ Mode clair';
-          } else {
-              themeToggle.innerHTML = '🌙 Mode sombre';
-          }
-      }
-    </script>
-</body>
-</html>
+<?php  
+require __DIR__ . '/inc/footer.php';
+?>
