@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 18:30 | 1 | remplir index.php en le mettant dans public, voir les résultats en visitant les différents liens, remplir helpres.php avec la fonction chemin_courant() qui prend le chemin de la page actuelle, créer les constantes RACINE DB_FILE, NOM_APPLICATION dans config.php, et déplacer db.php vers/src en la modifiant avec une connexion ouverte qu'une seule fois par requête en ajoutant la condition nécessaire avec static $pdo dans la fonction | il faut apprendre plusieurs syntaxes et nouvelles fonctions et nouvelles déclarations et surtout des étapes à suivre et à comprendre | la structure est un peu la même pour les point d'entrée unique doonc on comprend , il faut juste se familiariser et comprendre. |
 | 19;26 | 2 | inclure dans index.php mes fichiers nécessaires, configurer le chemin et methode pour chaque page, utiliser repartir() | oublier d'inclure tous les fichiers, méthodes non définies | inclure tous les fichiers et définir aussi erreur() |
-| | 3 | | | |
+| 21:00| 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
