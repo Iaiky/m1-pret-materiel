@@ -36,10 +36,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 18:30 | 1 | remplir index.php en le mettant dans public, voir les résultats en visitant les différents liens, remplir helpres.php avec la fonction chemin_courant() qui prend le chemin de la page actuelle, créer les constantes RACINE DB_FILE, NOM_APPLICATION dans config.php, et déplacer db.php vers/src en la modifiant avec une connexion ouverte qu'une seule fois par requête en ajoutant la condition nécessaire avec static $pdo dans la fonction | il faut apprendre plusieurs syntaxes et nouvelles fonctions et nouvelles déclarations et surtout des étapes à suivre et à comprendre | la structure est un peu la même pour les point d'entrée unique doonc on comprend , il faut juste se familiariser et comprendre. |
 | 19;26 | 2 | inclure dans index.php mes fichiers nécessaires, configurer le chemin et methode pour chaque page, utiliser repartir() | oublier d'inclure tous les fichiers, méthodes non définies | inclure tous les fichiers et définir aussi erreur() |
-| 21:00| 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 21:00| 3 | créer et définir les fonctions dans helpers.php, créer et définir les fonctions dans actions.php pour les pages, remplir layout avec les headers et footer et utiliser extract, ob_start et ob_get_clean, s'assurer que tous marche, afficher les erreurs  | remplir les fonctions dans helpers et le formulaire post dans actions | trouver des exemples les fonctions dans helpers et comprendre l'affichage des erreurs |
+| 22:00 | 4 |tester les requêtes et remplir le journal avec les réponses reçus | get /index.php, je ne sais pas si c'est la réponse trovoulueuvée | |
+| 22:20| 5 |arrêter le server, déplacer pret.sqllite dans public, adapter db_file, remettre le server, tester les urls et remplir le journal | plusierus erreur 404 du coup je me demande si c'est l'erreur que je dois avoir | |
+| 22:50| 6 | | | |
 
 ### Questions posées par le TP
 
@@ -53,7 +53,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul fichier, index.php. le header et le footer dans layout. 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -65,23 +65,23 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | page d'accueil | oui |
+| `GET /equipements/` | liste des équipements | oui |
+| `GET /equipements/3?q=x` | Erreur 404 | oui |
+| `GET /equipements/999` | Erreur 404 | oui |
+| `GET /equipements/abc` | Erreur 404 | oui |
+| `POST /equipements` | Erreur 405 | oui |
+| `GET /prets/3/retour` | la page de remplissage de la date retourEffactive | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | page liste avec equipement devenu disponible | oui |
+| `GET /index.php` | Erreur 404 | oui |
 
 ---
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : on me propose de télécharger pret.sqlite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :Erreur 404, erreur 404, Erreur 404
+- **Explication du risque** : dans public on peut les fichiers et on peut télécharger la base 
 - **Règle d'architecture retenue** :
 
 ---
