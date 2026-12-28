@@ -1,22 +1,10 @@
-<?php  
-$titrePage = 'Detail';
-$activePage = 'detail';
-require __DIR__ . '/inc/header.php';
-$idequipement = $_GET['id'] ?? null;
-$stmt = $pdo->prepare('SELECT * FROM equipements where id = ?');
-$stmt->execute([$idequipement]);
-$equipement = $stmt->fetch();
-// historique des prets
-$stmt = $pdo->prepare('SELECT * FROM prets where equipement_id = ? order by date_sortie desc');
-$stmt->execute([$idequipement]);
-$prets = $stmt->fetchAll();
-?>
+
     <div class="container d-flex justify-content-between flex-column align-items-center  min-vh-100">
         <div class="w-100 mt-5">
             <main class="mt-2">
                 <div class="container m-2 mt-4">
                     <div>
-                        <a href="liste.php" class="btn btn-text fw-medium">← retour à la liste</a>
+                        <a href="<?= e(url('/equipements')) ?>" class="btn btn-text fw-medium">← retour à la liste</a>
                     </div>
                     <div class="mt-2">
                         <div class=" container-fluid border p-3">
@@ -48,7 +36,7 @@ $prets = $stmt->fetchAll();
                                         <?= e($pret['emprunteur'])." . " .e(date('d/m', strtotime($pret['date_sortie']))). " → ".e(date('d/m', strtotime($pret['date_retour_prevue']))) ?>,  
                                         <?= !empty($pret['date_retour_effective']) ? e(date('d/m', strtotime($pret['date_retour_effective']))) : '' ?>
                                         <?php if($equipement['etat'] === 'Prêté' && empty($pret['date_retour_effective'])) : ?>
-                                            <a href="retour.php?equipement=<?= $equipement['id'] ?>" class="btn btn-primary btn-sm">Enregistrer le retour</a>
+                                            <a href="<?= e(url('/prets/'.$equipement['id'].'/retour')) ?>" class="btn btn-primary btn-sm">Enregistrer le retour</a>
                                         <?php endif; ?>
                                     </p>
                                 </li>
@@ -59,6 +47,3 @@ $prets = $stmt->fetchAll();
                 </div>
             </main>
         </div>
-<?php  
-require __DIR__ . '/inc/footer.php';
-?>

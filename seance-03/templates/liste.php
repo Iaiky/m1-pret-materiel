@@ -4,7 +4,7 @@
         <main class="mt-2">
           <div class="container m-2 mt-4">
             <h2>Équipements</h2>
-              <form action="liste.php" method="get" class="border border-1 p-3">
+              <form action="" method="get" class="border border-1 p-3">
                 <div class="form-field d-flex gap-1">
                   <input type="text" id="recherche" name="q" class="form-control w-50">
                   <button type="submit" class="btn btn-primary">rechercher</button>
@@ -31,7 +31,7 @@
                     <td><?= e($eq['reference']); ?></td>
                     <td><?= e($eq['designation']); ?></td>
                     <td><span class="badge text-bg-<?= $etat ?>"><?= e($eq['etat']); ?></span></td>
-                    <td><a class="btn border-primary rounded btn-sm" href="./detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                    <td><a class="btn border-primary rounded btn-sm" href="<?= e(url('equipements/'.(int) $eq['id'])) ?>">Voir</a></td>
                   </tr>
                   <?php endforeach; ?>
                 </tbody>
