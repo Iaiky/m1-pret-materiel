@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../src/router.php';
-require_once __DIR__ . '/../src/routes.php';
+$routes = require_once __DIR__ . '/../src/routes.php';
 require_once __DIR__ . '/../src/actions.php';
 require_once __DIR__ . '/../src/helpers.php';
 require_once __DIR__ . '/../src/config.php';

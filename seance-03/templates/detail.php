@@ -23,7 +23,7 @@
                                 </tr>
                             </table>
                             <?php if($equipement['etat'] === 'Disponible') : ?>
-                                <a href="formulaire.php?equipement=<?= $equipement['id'] ?>" class="btn btn-primary btn-sm mt-2">Emprunter</a>
+                                <a href="/prets/nouveau/<?= e($equipement['id'])?>" class="btn btn-primary btn-sm mt-2">Emprunter</a>
                             <?php endif; ?>
                         </div>
 

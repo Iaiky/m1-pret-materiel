@@ -27,7 +27,7 @@ function action_detail($parametre){
     vue('detail.php', ['equipement' => $equipement, 'prets' => $prets], $equipement['designation']); 
 }
 
-function action_formulaire(){
+function action_formulaire($id = null){
     require __DIR__ . '/db.php';
     $pdo = connecter();
     $equipementsDispo = $pdo->query('SELECT * FROM equipements where etat = "Disponible" ORDER BY reference ')->fetchAll();
@@ -40,8 +40,7 @@ function action_formulaire(){
     $date_retour = '';
     $remarques = '';
 
-    
-    $equipementSelectionne = $_GET['equipement'] ?? null;
+    $equipementSelectionne = $id ?? ($_GET['equipement'] ?? null);
     vue('formulaire.php', [
         'equipementsDispo' => $equipementsDispo, 
         'erreurs' => $erreurs,

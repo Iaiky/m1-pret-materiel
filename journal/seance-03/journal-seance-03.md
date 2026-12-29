@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 21:00| 3 | créer et définir les fonctions dans helpers.php, créer et définir les fonctions dans actions.php pour les pages, remplir layout avec les headers et footer et utiliser extract, ob_start et ob_get_clean, s'assurer que tous marche, afficher les erreurs  | remplir les fonctions dans helpers et le formulaire post dans actions | trouver des exemples les fonctions dans helpers et comprendre l'affichage des erreurs |
 | 22:00 | 4 |tester les requêtes et remplir le journal avec les réponses reçus | get /index.php, je ne sais pas si c'est la réponse trovoulueuvée | |
 | 22:20| 5 |arrêter le server, déplacer pret.sqllite dans public, adapter db_file, remettre le server, tester les urls et remplir le journal | plusierus erreur 404 du coup je me demande si c'est l'erreur que je dois avoir | |
-| 22:50| 6 | | | |
+| 22:50| 6 |créer la fonction motif_route qui change en expression régulière un string, utiliser dans rediriger() motif_route(), prendre les paramètres du chemin et après l'associer avec $action, changer les routes en ['GET', '/', 'action_accueil'] | je n'avais pas compreis ce qu'il fallait faire, et une erreur sur une route qui pouvait avoir un paramètre et pas | mettre 2 routes un avec et autre sans params, essayer de comprendre le pourquoi et comment le faire |
 
 ### Questions posées par le TP
 
@@ -277,15 +277,136 @@ Au caractère Ligne:1 : 6
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** : changé en cmd et on a la réponse Méthode non autorisée pour cette adresse.
 
-### Échange n° 2
+### Échange n° 16
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :`vue($gabarit, $donnees, $titre)` exécute le gabarit avec les données reçues, capture son affichage, puis l'insère dans `layout.php`. Elle utilise `extract`, `ob_start` et `ob_get_clean`. montre moi un exemple stp
+- **Réponse retenue (résumé)** :extract transforme les données, ob_get_clean prend les données et le met dans $contenu , $gabarit après ob_start
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : documentation
+- **Apprentissage (une phrase, avec vos mots)** : extract prend les arrayz et le met en key=>value, ob_start puis le html la page, suivi de ob_getclean qui le met dans la variable et affiche ce variable dans layout.php  
+
+### Échange n° 17
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :pourquoi dans mon affichage je vois une page qui affiche le code html mais pas la page? avec <pre> et span id =PING_CONTENT_PUSH_NOTIFICATION
+- **Réponse retenue (résumé)** :enlever header('Content-Type: text/plain');
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :documentation
+- **Apprentissage (une phrase, avec vos mots)** : il y a un header('Content-Type: text/plain'); dans le index.php que je dois enlever ou changer en header('Content-Type: text/html; charset=UTF-8');pour un code html
+
+### Échange n° 18
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :$equipements = $stmt->fetchAll();
+    vue('liste.php', $equipements, 'Equipements'); ;
+ici j'ai Undefined variable $equipements
+- **Réponse retenue (résumé)** : tableau est passé en 2e argument pour vue()
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : vue fait extract() dedans pour le 2e argument, donc pour un tableau on ne peut le faire car il crée une variable pour chaque clé du tableau pas pour le tableau
+
+### Échange n° 19
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :Tous les liens et actions de formulaire passent par `url()`. Aucune adresse `.php` n'apparaît dans le HTML. et je dois remplir les fonctions function classe_etat() {}
+
+function url() {} function rediriger() {}
+- **Réponse retenue (résumé)** : créer la fonction url qui utilise la racine du projet dedans
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :on créer url et on l'utilise pour simplifier les urls en ajoutant de bas la racine, du coup tout de suite l'addresse sans racine
+
+### Échange n° 20
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :5mn
+- **Prompt envoyé** :Failed to launch 'localhost:' because the scheme does not have a registered handler.
+- **Réponse retenue (résumé)** : erreur dans la définition dans url qui devait être "/"
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :documentation
+- **Apprentissage (une phrase, avec vos mots)** :savoir le dossier racine du projet et où commencer les adresses
+
+### Échange n° 21
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :comment on procède stp? `erreur($code, $message)` envoie le code HTTP correspondant et affiche `templates/erreur.php` dans la mise en page.
+- **Réponse retenue (résumé)** : on créer la fonction puis remplir la template et l'afficher avec vue
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :erreur() prend les réponses http et affiches ces réponses , et on choisis de les afficher dans la page c'est pourquoi la template
+
+### Échange n° 22
+
+- **Partie / niveau** :3
+- **Essai seul avant le prompt (durée, résultat)** :10mn
+- **Prompt envoyé** :mais comment l'utiliser? dans vue() ? ou bien où est ce qu'on l'appelle?
+- **Réponse retenue (résumé)** : on l'appelle dans le controlleur, à l'endroit ou on détecte la vue
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :en vrai il était déja dans rediriger mais il fallait juste définr la fonction
+
+### Échange n° 23
+
+- **Partie / niveau** :6
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** :Routes à paramètres nommés | Écrire les routes sous la forme `/equipements/{id}` et construire le motif régulier automatiquement dans le routeur |
+tu m'expliques les étapes à faire stp
+- **Réponse retenue (résumé)** :déclare les routes en paramètres nommés, Crée une fonction qui transforme la route en expression régulière,Cherche une route correspondante et appelr l'action avec paramètres
+- **Réponse rejetée ou modifiée, avec la raison** :je n'ai pas encore compris
+- **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 24
+
+- **Partie / niveau** :6
+- **Essai seul avant le prompt (durée, résultat)** :5mn
+- **Prompt envoyé** :tu peux m'expliquer le but, pourquoi faire  ça? paramètre nommés et construire le motif régulier dans le routeur
+- **Réponse retenue (résumé)** :paramètre nommé ex /equipements/{id}, on récupère l'id
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : documentation
+- **Apprentissage (une phrase, avec vos mots)** :en fait dans la route au lieu de expression régulière on a /equipements/{id} et on essai de prendre id pour le mettre en paramètre
+
+### Échange n° 25
+
+- **Partie / niveau** :6
+- **Essai seul avant le prompt (durée, résultat)** :5mn
+- **Prompt envoyé** :donc on a besoin d'avoir une expression régulière pour vérifier si une adresse correspond à une route?
+- **Réponse retenue (résumé)** :oui, expression régulière est une des façons de lire cet adresse
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :on change la route en expression régulière pour avoir les params
+
+### Échange n° 26
+
+- **Partie / niveau** :6
+- **Essai seul avant le prompt (durée, résultat)** :5mn
+- **Prompt envoyé** :static fn (array $match): string => '(?P<' . $match[1] . '>[^/]+)',  explication
+- **Réponse retenue (résumé)** :elle transforme le string en expression régulière
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : le fn je ne savais pas que c'était une arrow function de php
+
+### Échange n° 27
+
+- **Partie / niveau** :6
+- **Essai seul avant le prompt (durée, résultat)** :5mn
+- **Prompt envoyé** :est ce la même chose? ['GET', '/equipements', 'liste_equipements'],
+    ['GET', '/equipements/{id}', 'detail_equipement'],
+
+    'GET' => [
+        '/equipements' => 'liste_equipements',
+        '/equipements/{id}' => 'detail_equipement',
+    ],
+- **Réponse retenue (résumé)** : oui mais structure différente
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :elle ne correspond pas au boucle dans repartir() donc on ne peut pas l'utiliser dans le notre
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -303,10 +424,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) :A
+- **Démarche suivie** : demander une explication et comprendre ce qu'on veut faire d'abord, puis le faire
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : je ne comprenais pas vraiment touts ce que l'on devait faire au début (transformer en expression régulière pour pouvoir prendre les paramètres), du coup il faut comprendre ce qu'on doit faire.
 
 ---
 
@@ -314,39 +435,39 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> le point d'entrée unique c'est utiliser q'un seul fichier ex index.php pour afficher toutes les autres pages qu'on veut. Au lieu d'ouvrir un par un les fichier on utilise qu'un seul , et dans les adresses en haut il n'y a plus le nom des fichiers.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> à cause de -t dans le commande php -S localhost:8000 -t 
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> c'est ce qu'on obtient dans l'adresse après le port.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 on ne retrouve pas la page et 405 ce n'est pas la bonne methode(get, post)
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start permet de capturer dans une variable les html après lui dans une variable grace à ob_get_clean, pour l'afficher comme paramètre dans un html(ici layout) 
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> SQL dans les actions, fonctions globales
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : comment on prend les paramètres depuis l'url, comment afficher les vues, et les valeurs du $_serveur
+- **Une notion encore floue** : la partie où je devais changer le sqlite, je ne comprends pas ce qu'on devait avoir
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) :50%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
+  1.fonctions globales
+  2.SQL dans les actions
   3.
 - **Question à poser en début de séance 4** :
 
@@ -354,20 +475,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé

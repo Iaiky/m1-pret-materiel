@@ -1,9 +1,11 @@
 <?php
+
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
 
     foreach ($routes as [$methode_route, $motif, $action]) {
+        $motif = motif_route($motif);
         if (preg_match($motif, $chemin, $trouve) !== 1) {
             continue;
         }
@@ -13,8 +15,9 @@ function repartir(string $methode, string $chemin, array $routes): void
             continue;
         }
 
-        array_shift($trouve);
-        $action(...array_map('intval', $trouve));
+        $parametres = array_values(array_slice($trouve, 1));
+        $parametres = array_map('intval', $parametres);
+        $action(...$parametres);
         return;
     }
 
