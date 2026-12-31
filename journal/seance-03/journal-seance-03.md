@@ -8,7 +8,7 @@
 | **Durée réelle** | 4h |
 | **Dépôt public** | https://github.com/Iaiky/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | remplir dernier commit |
 | **Système et version de PHP** | PHP 8.6.1 |
 
 ---
